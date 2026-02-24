@@ -1,0 +1,159 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Erick4004 Arch64 Assembler",
+	"patterns": [
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#modern"
+		},
+		{
+			"include": "#functions"
+		},
+		{
+			"include": "#operations"
+		},
+		{
+			"include": "#keywords"
+		},
+		{
+			"include": "#strings"
+		},
+		{
+			"include": "#registers"
+		},
+		{
+			"include": "#types"
+		},
+		{
+			"include": "#numbers"
+		}
+	],
+	"repository": {
+		"comments" : {
+			"name": "comment.line",
+			"begin": ";",
+			"end": "\n"
+		},
+		"functions": {
+			"patterns": [{
+				"name": "entity.name.function",
+				"match": "(?<=(?i)(\\bcode\\b)\\.(\\b(call|jumpequal|jumpless|jumpgreater)\\b))\\s+\\w+"
+			},{
+				"match": "(\\w+(?:\\.\\w+)*)(?=:)",
+				"captures": {
+					"1": { 
+						"patterns": [{
+								"name": "entity.name.class",
+								"match": "\\w+(?=\\.)"
+							},
+							{
+							"name": "entity.name.function",
+							"match": "\\w+"
+						}]
+					}
+				}
+			}]
+		},
+		"operations": {
+			"patterns": [
+				{
+				"match": "(?i)(\\bopr\\b)\\.(\\b(move|add|sub|div|mul|and|or|xor|shl|shr)\\b)",
+				"captures": {
+					"1": { "name": "entity.name.class"},
+					"2": { "name": "keyword.control"}
+				}
+				},
+				{
+				"match": "(?i)(\\bstack\\b)\\.(\\b(put|get)\\b)",
+				"captures": {
+					"1": { "name": "entity.name.class"},
+					"2": { "name": "keyword.control"}
+				}
+				},
+				{
+				"match": "(?i)(\\bcode\\b)\\.(\\b(call|ret|jumpequal|jumpless|jumpgreater)\\b)",
+				"captures": {
+					"1": { "name": "entity.name.class"},
+					"2": { "name": "keyword.control"}
+				}
+				},
+				{
+				"match": "(?i)(\\blogic\\b)\\.(\\b(compare|stacks|load|packet|switch|iset|set|iret|int|dbg)\\b)",
+				"captures": {
+					"1": { "name": "entity.name.class"},
+					"2": { "name": "keyword.control"}
+				}
+				},
+				{
+				"match": "(?i)(\\bdevices\\b)\\.(\\b(in|out)\\b)",
+				"captures": {
+					"1": { "name": "entity.name.class"},
+					"2": { "name": "keyword.control"}
+				}
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [{
+				"name": "keyword",
+				"match": "\\b(equ|strict|endstruct|struct|_unnamed_decl|PutCodeIn)\\b"
+			}]
+		},
+		"modern": {
+			"patterns": [{
+				"match": "(?<=\\bstrict\\s+)(\\w+)=(\\w+)",
+				"captures": {
+					"1": {"name": "entity.name.class"},
+					"2": {"name": "keyword"}
+				}
+			},{
+				"name": "entity.name.class",
+				"match": "(?<=\\bstruct\\s+)\\w+"
+			},
+			{
+				"match": "(\\blet\\b)\\s+(\\w+)\\s+(\\w+)",
+				"captures": {
+					"1": { "name": "keyword" },
+					"2": { "name": "entity.name.class"},
+					"3": { "name": "variable"}
+				}
+			}]
+		},
+		"strings": {
+			"name": "string.quoted.double.e4asm64",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.e4asm64",
+					"match": "\\\\."
+				}
+			]
+		},
+		"registers": {
+			"name": "variable",
+			"match": "\\b(Vx|Ax|Cx|Sx|Dx)\\b"
+		},
+		"types" : {
+			"patterns": [{
+				"name": "entity.name.class",
+				"match": "\\b(bytes|fill|uint32)\\b"
+			}]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric",
+					"match": "(0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F)+h"
+				},
+				{
+					"name": "constant.numeric",
+					"match": "\\d+"
+				}
+			]
+		}
+	},
+	"scopeName": "source.e4arch64.asm"
+}

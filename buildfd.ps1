@@ -1,0 +1,1 @@
+python .\asm.py .\e4efi.e4arch64.asm e4efi.fd

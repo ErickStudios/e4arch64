@@ -1,0 +1,25 @@
+{
+  "name": "e4arch64-asm",
+  "displayName": "e4arch64 asm",
+  "description": "soporte para e4arch64_asm",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "e4asm64",
+      "aliases": ["Erick4004 Arch64 Assembler", "e4asm64"],
+      "extensions": [".e4arch64.asm"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "e4asm64",
+      "scopeName": "source.e4arch64.asm",
+      "path": "./syntaxes/e4asm64.tmLanguage.json"
+    }]
+  }
+}

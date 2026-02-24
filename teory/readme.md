@@ -1,0 +1,1 @@
+esta carpeta contiene conceptos de teoria y otras cosas
